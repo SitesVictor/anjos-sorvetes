@@ -147,3 +147,9 @@ body.com-lista .zapfix{bottom:96px}
 .rv{opacity:0;transform:translateY(26px) scale(.98);transition:opacity .6s ease,transform .6s cubic-bezier(.3,1.4,.5,1)}
 .rv.vis{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.nuvem,.zapfix,.status i{animation:none}}
+
+/* crédito do desenvolvedor: discreto */
+.credito-dev{margin-top:.6rem}
+.credito-dev a{display:inline-flex;align-items:center;gap:.5rem;font-size:.72rem;font-weight:700;opacity:.6;transition:opacity .2s;text-decoration:none}
+.credito-dev a:hover{opacity:1;text-decoration:none}
+.credito-dev svg{width:64px;height:auto;flex:none}
