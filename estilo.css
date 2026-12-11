@@ -153,3 +153,36 @@ body.com-lista .zapfix{bottom:96px}
 .credito-dev a{display:inline-flex;align-items:center;gap:.5rem;font-size:.72rem;font-weight:700;opacity:.6;transition:opacity .2s;text-decoration:none}
 .credito-dev a:hover{opacity:1;text-decoration:none}
 .credito-dev svg{width:64px;height:auto;flex:none}
+
+/* ---------- Point Anjos ---------- */
+.point-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1rem}
+.point-top .status{background:var(--azulEsc);color:#fff;margin:0}
+.point-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;margin-top:2rem;align-items:start}
+.point-grid>*{min-width:0}
+.monte{background:#fff;border-radius:32px;box-shadow:var(--sombra);padding:1.6rem;text-align:center}
+.monte h3{font-size:1.7rem;color:var(--azulEsc)}
+.cascao{position:relative;height:290px;width:180px;margin:.6rem auto 0}
+.cone{position:absolute;bottom:0;left:50%;width:96px;height:124px;margin-left:-48px;clip-path:polygon(0 0,100% 0,50% 100%);background:repeating-linear-gradient(45deg,rgba(106,64,41,.35) 0 3px,transparent 3px 15px),repeating-linear-gradient(-45deg,rgba(106,64,41,.35) 0 3px,transparent 3px 15px),#e0a85a}
+.bola{position:absolute;left:50%;margin-left:-47px;width:94px;height:76px;border-radius:50% 50% 38% 38%;box-shadow:inset -10px -12px 0 rgba(0,0,0,.12),inset 10px 10px 0 rgba(255,255,255,.28);animation:cai .45s cubic-bezier(.3,1.7,.5,1)}
+@keyframes cai{from{transform:translateY(-90px) scale(.6);opacity:0}}
+.cascao-frase{font-weight:900;color:var(--marrom);min-height:3.2em;display:flex;align-items:center;justify-content:center}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:.45rem}
+.chips button{display:inline-flex;align-items:center;gap:.4rem;min-height:40px;padding:.35rem .8rem;border-radius:999px;border:2px solid #dbeef3;background:#fff;font-weight:800;font-size:.85rem;transition:transform .2s}
+.chips button::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--cor);box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.chips button:hover{transform:translateY(-3px)}
+.chips button.on{border-color:var(--azul2);background:var(--ceu)}
+.monte .ctas{justify-content:center;margin-top:1rem}
+.galeria{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem}
+.galeria button{padding:0;border-radius:18px;overflow:hidden;aspect-ratio:3/4;box-shadow:var(--sombra);transition:transform .3s cubic-bezier(.3,1.8,.5,1)}
+.galeria button:hover{transform:translateY(-6px) rotate(-2deg)}
+.galeria button:nth-child(even):hover{transform:translateY(-6px) rotate(2deg)}
+.galeria img{width:100%;height:100%;object-fit:cover;display:block}
+.point-info{margin-top:1.2rem}
+.point-info .ctas{margin-top:1rem}
+.visor{border:0;background:transparent;margin:auto;max-width:min(92vw,460px);overflow:visible;text-align:center;color:#fff}
+.visor::backdrop{background:rgba(10,35,45,.88)}
+.visor img{max-height:70vh;max-width:100%;border-radius:20px;border:5px solid #fff;display:block;margin:0 auto}
+.visor p{font-weight:800;margin:.8rem 0}
+.visor button{min-width:48px;min-height:48px;border-radius:999px;background:#fff;color:var(--azulEsc);font-weight:900;font-size:1.2rem;margin:0 .3rem}
+.insta{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+@media (max-width:860px){.point-grid{grid-template-columns:1fr}}

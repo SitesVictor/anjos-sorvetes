@@ -178,12 +178,13 @@
   <span class="brilho" style="right:6%;top:62%;--d:-1.8s">✨</span>
   <div class="wrap">
     <div>
-      <span class="selo">🍦 Fábrica e Empório em Anchieta</span>
+      <span class="selo">🍦 Fábrica e Empório em Anchieta · Point em Piúma</span>
       <h1>Sorvete feito aqui,<br><em>com sabor de anjo</em></h1>
       <p class="lead">Picolés, paletas, potes, cones e sundaes produzidos na nossa fábrica no Baixo Pongal, em Anchieta. E no Empório Anjos você leva tudo com preço de fábrica.</p>
       <div class="ctas">
         <a class="btn am" href="pedidos.html">Fazer meu pedido</a>
         <a class="btn cont" href="#sorteio">🎲 Sortear um sabor</a>
+        <a class="btn cont" href="#point">📍 Point em Piúma</a>
       </div>
       <div class="status" id="status"><i></i><span>…</span></div>
     </div>
@@ -279,6 +280,50 @@
   <svg class="borda base-b" viewBox="0 0 1440 34" preserveAspectRatio="none" aria-hidden="true"></svg>
 </section>
 
+<section class="bl claro" id="point">
+  <div class="wrap">
+    <div class="point-top">
+      <div><span class="tag">Point Anjos · Piúma</span><h2 class="tt">A loja da fábrica em Piúma</h2>
+      <p class="sub">A felicidade tem sabor de sorvete! Monte um cascão aqui e depois vá provar de perto.</p></div>
+      <div class="status" id="pointStatus"><i></i><span>…</span></div>
+    </div>
+    <div class="point-grid">
+      <div class="monte">
+        <h3>Monte seu cascão</h3>
+        <div class="cascao"><div class="cone"></div><div id="bolas"></div></div>
+        <p class="cascao-frase" id="cascaoFrase" aria-live="polite">Escolha até 3 bolas</p>
+        <div class="chips" id="chips"></div>
+        <div class="ctas">
+          <button class="btn br" id="cascaoOutros" type="button">🔀 Outros sabores</button>
+          <button class="btn br" id="cascaoLimpar" type="button" hidden>Recomeçar</button>
+        </div>
+        <p class="obs">Brincadeira com sabores da fábrica. Consulte no Point o que tem no dia.</p>
+      </div>
+      <div>
+        <div class="galeria" id="galeria">
+          <button type="button" data-legenda="Pode chegar: a Point Anjos te espera em Piúma"><img src="img/point-loja.jpg" alt="Atendente em frente à Point Anjos" loading="lazy"></button>
+          <button type="button" data-legenda="Cascão colorido na mão"><img src="img/point-cascao.jpg" alt="Cliente mostrando um cascão com três bolas coloridas" loading="lazy"></button>
+          <button type="button" data-legenda="Picolés para escolher à vontade"><img src="img/point-picoles.jpg" alt="Mão segurando picolés Anjos embalados" loading="lazy"></button>
+          <button type="button" data-legenda="Chocolate e avelã"><img src="img/point-nutella.jpg" alt="Picolé de chocolate ao lado de um pote de creme de avelã" loading="lazy"></button>
+          <button type="button" data-legenda="Pote Morango com Amor"><img src="img/point-pote.jpg" alt="Pote de sorvete Morango com Amor" loading="lazy"></button>
+          <button type="button" data-legenda="A primeira mordida"><img src="img/point-mordida.jpg" alt="Picolé coberto de chocolate já mordido" loading="lazy"></button>
+        </div>
+        <div class="card point-info">
+          <div class="sub-h" style="margin-top:0">Horários do Point</div>
+          <ul class="hor"><li><span>Segunda a sexta</span><span>12h às 18h</span></li><li><span>Sábado e domingo</span><span>10h às 20h</span></li></ul>
+          <div class="ctas"><a class="btn az" href="https://www.instagram.com/point.anjos/" target="_blank" rel="noopener">Ver @point.anjos</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <dialog class="visor" id="visor" aria-label="Fotos da Point Anjos">
+    <img src="img/point-loja.jpg" alt=""><p></p>
+    <button type="button" class="ant" aria-label="Foto anterior">‹</button>
+    <button type="button" class="x" aria-label="Fechar">✕</button>
+    <button type="button" class="prox" aria-label="Próxima foto">›</button>
+  </dialog>
+</section>
+
 <section class="bl">
   <div class="wrap sobre">
     <div class="fotos rv">
@@ -327,7 +372,7 @@
   <div class="wrap">
     <span class="tag">Instagram</span>
     <h2 class="tt">Acompanhe o Império Anjos</h2>
-    <p class="sub">Novidades, lançamentos e bastidores da fábrica e do Empório. Siga os dois perfis.</p>
+    <p class="sub">Novidades, lançamentos e bastidores da fábrica, do Empório e do Point. Siga os três perfis.</p>
     <div class="insta">
       <div class="perfil rv">
         <div class="cab"><div class="av"><span>A</span></div><div><b>@anjossorvetes</b><small>Fábrica · lançamentos e sabores</small></div>
@@ -345,6 +390,15 @@
           <a href="https://www.instagram.com/emporioanjoss/" target="_blank" rel="noopener" aria-label="Ver no Instagram @emporioanjoss"><img src="img/sm-cliente-cone.webp" alt="Cliente com cone Anjos" loading="lazy"></a>
           <a href="https://www.instagram.com/emporioanjoss/" target="_blank" rel="noopener" aria-label="Ver no Instagram @emporioanjoss"><img src="img/sm-clientes-cones.webp" alt="Clientes com cones Anjos" loading="lazy"></a>
           <a href="https://www.instagram.com/emporioanjoss/" target="_blank" rel="noopener" aria-label="Ver no Instagram @emporioanjoss"><img src="img/sm-leite.webp" alt="Picolés ao leite" loading="lazy"></a>
+        </div>
+      </div>
+      <div class="perfil rv">
+        <div class="cab"><div class="av"><span>P</span></div><div><b>@point.anjos</b><small>Point · loja da fábrica em Piúma</small></div>
+          <a class="btn az" href="https://www.instagram.com/point.anjos/" target="_blank" rel="noopener">Seguir</a></div>
+        <div class="gr">
+          <a href="https://www.instagram.com/point.anjos/" target="_blank" rel="noopener" aria-label="Ver no Instagram @point.anjos"><img src="img/point-loja.jpg" alt="" loading="lazy"></a>
+          <a href="https://www.instagram.com/point.anjos/" target="_blank" rel="noopener" aria-label="Ver no Instagram @point.anjos"><img src="img/point-cascao.jpg" alt="" loading="lazy"></a>
+          <a href="https://www.instagram.com/point.anjos/" target="_blank" rel="noopener" aria-label="Ver no Instagram @point.anjos"><img src="img/point-picoles.jpg" alt="" loading="lazy"></a>
         </div>
       </div>
     </div>
@@ -445,5 +499,6 @@
     mos.style.setProperty("--py", ((e.clientY - r.top) / r.height - .5).toFixed(2));
   });
 </script>
+<script src="point.js"></script>
 </body>
 </html>
