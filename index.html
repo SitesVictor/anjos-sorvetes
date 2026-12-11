@@ -22,150 +22,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="estilo.css">
-<style>
-  /* hero com fotos */
-  .mosaico{position:relative;height:500px}
-  .mosaico figure{position:absolute;border-radius:28px;overflow:hidden;box-shadow:0 24px 40px -18px rgba(0,0,0,.45);border:5px solid #fff;background:#fff;transform:rotate(var(--rot,0deg));animation:bob 5s ease-in-out infinite;animation-delay:var(--d,0s);translate:calc(var(--px,0)*var(--k,10)*1px) calc(var(--py,0)*var(--k,10)*1px);transition:translate .25s ease-out}
-  @keyframes bob{0%,100%{transform:translateY(0) rotate(var(--rot,0deg))}50%{transform:translateY(-12px) rotate(var(--rot,0deg))}}
-  .mosaico img{width:100%;height:100%;object-fit:cover;display:block}
-  .mosaico .m1{left:18%;top:0;width:52%;height:88%;z-index:2;--k:-6}
-  .mosaico .m2{left:0;bottom:4%;width:36%;height:46%;--rot:-5deg;--d:-1.2s;z-index:3;--k:14}
-  .mosaico .m3{right:0;top:12%;width:34%;height:42%;--rot:5deg;--d:-2.4s;z-index:1;--k:8}
-  .mosaico .m4{right:4%;bottom:0;width:30%;height:36%;--rot:-3deg;--d:-3.4s;z-index:3;--k:16}
-  .mosaico .selo-flut{position:absolute;left:56%;bottom:10%;z-index:4;background:var(--amarelo);color:var(--marrom2);font-weight:900;padding:.6rem 1rem;border-radius:16px;box-shadow:0 10px 20px -8px rgba(0,0,0,.35);transform:rotate(-4deg);font-size:.95rem;cursor:pointer;transition:transform .2s cubic-bezier(.3,1.8,.5,1)}
-  .mosaico .selo-flut:hover{transform:rotate(3deg) scale(1.12)}
-  .halo{position:absolute;z-index:4;left:36%;top:-4%;width:80px;height:24px;border:6px solid var(--amarelo);border-radius:50%;box-shadow:0 6px 0 -1px var(--amarelo2),0 0 24px rgba(248,194,29,.8);animation:halo 3.2s ease-in-out infinite}
-  @keyframes halo{50%{transform:translateY(-8px) rotate(3deg)}}
-  .brilho{position:absolute;z-index:1;font-size:1.4rem;animation:brilha 2.6s ease-in-out infinite;animation-delay:var(--d,0s);opacity:.9}
-  @keyframes brilha{0%,100%{transform:scale(.4) rotate(0);opacity:.3}50%{transform:scale(1.1) rotate(20deg);opacity:1}}
-  @media (max-width:860px){ .mosaico{height:400px;max-width:460px;width:100%;margin:0 auto;order:-1} }
-
-  /* faixa de sabores */
-  .fita-box{overflow:hidden;padding:.8rem 0;margin-top:2.6rem}
-  .fita{background:var(--amarelo);color:var(--marrom2);overflow:hidden;transform:rotate(-1.2deg);margin:0 -1rem;position:relative;z-index:2;box-shadow:0 10px 24px -14px rgba(106,64,41,.6)}
-  .fita-in{display:flex;gap:2.4rem;white-space:nowrap;padding:.8rem 0;width:max-content;animation:fita 50s linear infinite;font-family:Fredoka,sans-serif;font-weight:600;font-size:1.25rem}
-  .fita:hover .fita-in{animation-play-state:paused}
-  .fita-in span::after{content:"🍦";margin-left:2.4rem;font-size:1rem}
-  @keyframes fita{to{transform:translateX(-50%)}}
-
-  /* linhas */
-  .linhas{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:1.2rem;margin-top:2rem}
-  .linha{display:flex;flex-direction:column;text-decoration:none;background:#fff;border-radius:var(--raio);overflow:hidden;box-shadow:var(--sombra);transition:transform .3s cubic-bezier(.3,1.8,.5,1)}
-  .linha:hover{transform:translateY(-8px) rotate(-1.6deg)}
-  .linha:nth-child(even):hover{transform:translateY(-8px) rotate(1.6deg)}
-  .linha .ft{aspect-ratio:4/3;width:100%;object-fit:cover;display:block;transition:transform .5s}
-  .linha:hover .ft{transform:scale(1.1)}
-  .linha .ft-wrap{overflow:hidden}
-  .linha .tx{padding:1rem 1.1rem 1.1rem;display:flex;flex-direction:column;flex:1}
-  .linha h3{font-size:1.35rem;color:var(--azulEsc)}
-  .linha p{font-weight:700;color:var(--suave);font-size:.88rem;margin:.2rem 0 .7rem}
-  .linha span.v{font-weight:900;font-size:.85rem;color:var(--azul2);margin-top:auto;transition:letter-spacing .2s}
-  .linha:hover span.v{letter-spacing:.04em}
-  @media (max-width:600px){
-    .linhas{grid-template-columns:1fr 1fr;gap:.7rem}
-    .linha .tx{padding:.7rem .8rem .8rem}
-    .linha h3{font-size:1.08rem}
-    .linha p{display:none}
-    .linha span.v{font-size:.78rem;margin-top:.3rem}
-    .sem-foto.zero b{font-size:2.4rem}
-  }
-
-  /* sorteio de sabor */
-  .sorteio{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
-  .sorte{background:linear-gradient(160deg,#fff 0%,var(--ceu) 100%);border-radius:32px;box-shadow:var(--sombra);padding:2rem 1.6rem;text-align:center;position:relative;border:3px dashed #bfe0ea}
-  .sorte .arte{height:150px;display:grid;place-items:center}
-  .sorte .arte svg{height:150px;width:auto;filter:drop-shadow(0 12px 14px rgba(23,86,106,.25))}
-  .sorte.gira .arte svg{animation:gira .35s linear infinite}
-  @keyframes gira{50%{transform:rotate(14deg) scale(1.08)}}
-  .sorte small{display:block;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--azul2);font-size:.75rem;margin-top:.6rem}
-  .sorte h3{font-size:2.1rem;color:var(--azulEsc);margin:.2rem 0 1.1rem;min-height:2.3rem}
-  .sorte .ctas{justify-content:center;margin-top:0}
-  .sorte.pop h3{animation:pop .5s cubic-bezier(.3,1.8,.5,1)}
-  @keyframes pop{from{transform:scale(.7)}}
-  @media (max-width:860px){.sorteio{grid-template-columns:1fr;gap:2rem}}
-
-  /* lançamentos */
-  .lanc{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:2rem}
-  .lanc figure{background:var(--creme);border-radius:var(--raio);overflow:hidden;box-shadow:var(--sombra);position:relative;transition:transform .3s cubic-bezier(.3,1.8,.5,1)}
-  .lanc figure:hover{transform:translateY(-8px) rotate(1.5deg)}
-  .lanc figure:nth-child(even):hover{transform:translateY(-8px) rotate(-1.5deg)}
-  .lanc img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
-  .lanc figcaption{padding:.9rem 1rem 1.1rem}
-  .lanc h3{font-size:1.35rem;color:var(--marrom2)}
-  .lanc p{font-weight:700;color:var(--suave);font-size:.9rem}
-  .lanc figure::after{content:"Novo!";position:absolute;top:.8rem;left:.8rem;background:var(--amarelo);color:var(--marrom2);font-weight:900;font-size:.78rem;padding:.25rem .7rem;border-radius:999px;box-shadow:0 4px 10px rgba(0,0,0,.2);animation:balanca 2.4s ease-in-out infinite}
-  @keyframes balanca{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg) scale(1.08)}}
-  @media (max-width:860px){.lanc{grid-template-columns:repeat(2,1fr)}}
-
-  /* empório */
-  .emporio-sec{background:var(--azulEsc);color:#fff;padding:6rem 0;margin:2rem 0 1.4rem;--cor:var(--azulEsc)}
-  .emporio{display:grid;grid-template-columns:1fr 1fr;gap:3.4rem;align-items:center}
-  .emporio h2.tt{color:#fff}
-  .emporio .tag{background:rgba(255,255,255,.14);color:var(--amarelo)}
-  .emporio p.sub{color:#cfe6ee}
-  .emporio .fotos2{position:relative;aspect-ratio:4/5;max-height:560px}
-  .emporio .fotos2 img{position:absolute;object-fit:cover;border-radius:26px;box-shadow:0 26px 44px -22px rgba(0,0,0,.7);display:block;border:5px solid #fff;transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
-  .emporio .f1{inset:0 18% 14% 0;width:82%;height:86%;transform:rotate(-2deg)}
-  .emporio .f2{right:0;bottom:0;width:46%;height:42%;transform:rotate(4deg)}
-  .emporio .fotos2:hover .f1{transform:rotate(-4deg) scale(1.02)}
-  .emporio .fotos2:hover .f2{transform:rotate(8deg) scale(1.06)}
-  .emp-lista{list-style:none;display:grid;gap:.8rem;margin:1.6rem 0 1.8rem}
-  .emp-lista li{display:flex;gap:1rem;align-items:center;padding:.9rem 1rem;background:rgba(255,255,255,.08);border-radius:18px;transition:transform .25s cubic-bezier(.3,1.8,.5,1),background .2s}
-  .emp-lista li:hover{transform:translateX(8px);background:rgba(255,255,255,.15)}
-  .emp-lista i{flex:none;font-style:normal;font-size:1.5rem;width:2.8rem;height:2.8rem;background:var(--amarelo);border-radius:14px;display:grid;place-items:center}
-  .emp-lista b{display:block;color:#fff;font-weight:900}
-  .emp-lista span{color:#cfe6ee;font-size:.93rem;font-weight:700}
-  @media (max-width:860px){.emporio{grid-template-columns:1fr;gap:2.4rem}}
-
-  /* sobre */
-  .sobre{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
-  .fotos{display:grid;grid-template-columns:1.2fr 1fr;grid-template-rows:240px 210px;gap:1rem}
-  .fotos img{width:100%;height:100%;object-fit:cover;border-radius:22px;box-shadow:var(--sombra);display:block;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
-  .fotos img:hover{transform:scale(1.04) rotate(-1deg)}
-  .fotos img:first-child{grid-column:1/-1}
-  .pontos{list-style:none;display:grid;gap:.9rem;margin-top:1.4rem}
-  .pontos li{display:flex;gap:.9rem;align-items:flex-start}
-  .pontos li span{flex:none;width:2.7rem;height:2.7rem;border-radius:16px;background:var(--ceu);display:grid;place-items:center;font-size:1.3rem;transition:transform .3s cubic-bezier(.3,1.8,.5,1)}
-  .pontos li:hover span{transform:rotate(-12deg) scale(1.2);background:var(--amarelo)}
-  .pontos b{display:block;color:var(--azulEsc);font-size:1.05rem}
-  .pontos p{color:var(--suave);font-weight:700;font-size:.95rem}
-  @media (max-width:860px){.sobre{grid-template-columns:1fr}.fotos{grid-template-rows:200px 190px}.emporio .fotos2{width:100%;max-width:440px;margin:0 auto;aspect-ratio:4/5;height:auto;max-height:none}}
-
-  /* passos */
-  .passos{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:2.6rem;counter-reset:p}
-  .passos div{counter-increment:p;background:var(--creme);border-radius:var(--raio);padding:1.8rem 1.4rem 1.5rem;box-shadow:var(--sombra);position:relative;transition:transform .3s cubic-bezier(.3,1.8,.5,1)}
-  .passos div:hover{transform:translateY(-6px) rotate(-1deg)}
-  .passos div::before{content:counter(p);position:absolute;top:-18px;left:1.4rem;width:2.6rem;height:2.6rem;border-radius:50%;background:var(--amarelo);color:var(--marrom2);font-family:Fredoka,sans-serif;font-size:1.5rem;display:grid;place-items:center;box-shadow:0 5px 0 -1px var(--amarelo2)}
-  .passos h3{font-size:1.4rem;color:var(--azulEsc);margin:.6rem 0 .3rem}
-  .passos p{color:var(--suave);font-weight:700}
-  @media (max-width:860px){.passos{grid-template-columns:1fr;gap:2rem}}
-
-  /* revenda */
-  .faixa{border-radius:32px;color:#fff;display:grid;grid-template-columns:1.1fr .9fr;overflow:hidden;box-shadow:var(--sombra);background:linear-gradient(135deg,var(--marrom) 0%,var(--marrom2) 100%)}
-  .faixa .tx{padding:2.6rem}
-  .faixa h2{font-size:clamp(1.9rem,4vw,2.7rem);margin-bottom:.5rem}
-  .faixa p{font-weight:700;opacity:.92;margin-bottom:1.4rem}
-  .faixa img{width:100%;height:100%;max-height:340px;object-fit:cover;object-position:center 35%;display:block;min-height:260px;transition:transform .6s}
-  .faixa:hover img{transform:scale(1.06)}
-  @media (max-width:760px){.faixa{grid-template-columns:1fr}.faixa .tx{padding:2rem 1.4rem}}
-
-  /* instagram */
-  .insta{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;margin-top:2.2rem}
-  .perfil{background:var(--creme);border-radius:var(--raio);padding:1.3rem;display:flex;flex-direction:column;gap:1rem;box-shadow:var(--sombra)}
-  .perfil .cab{display:flex;align-items:center;gap:.9rem}
-  .perfil .av{flex:none;width:56px;height:56px;border-radius:50%;padding:3px;background:conic-gradient(from 200deg,#f8c21d,#f28aa8,#8a3ab9,#f8c21d);animation:gira-av 8s linear infinite}
-  .perfil .av span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:#fff;color:var(--azulEsc);font-family:Fredoka,sans-serif;font-weight:700;font-size:1.25rem;animation:gira-av 8s linear infinite reverse}
-  @keyframes gira-av{to{transform:rotate(360deg)}}
-  .perfil b{display:block;color:var(--azulEsc);font-weight:900}
-  .perfil small{color:var(--suave);font-size:.85rem;font-weight:700}
-  .perfil .btn{margin-left:auto;padding:.55rem 1.1rem;font-size:.88rem}
-  .perfil .gr{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
-  .perfil .gr a{overflow:hidden;border-radius:14px;display:block}
-  .perfil .gr img{width:100%;aspect-ratio:1;object-fit:cover;display:block;transition:transform .4s}
-  .perfil .gr a:hover img{transform:scale(1.14) rotate(2deg)}
-  @media (max-width:860px){.insta{grid-template-columns:1fr}}
-  @media (max-width:420px){.perfil .cab{flex-wrap:wrap}.perfil .btn{margin-left:0;width:100%}}
-</style>
+<link rel="stylesheet" href="paginas.css">
 </head>
 <body>
 
@@ -184,7 +41,7 @@
       <div class="ctas">
         <a class="btn am" href="pedidos.html">Fazer meu pedido</a>
         <a class="btn cont" href="#sorteio">🎲 Sortear um sabor</a>
-        <a class="btn cont" href="#point">📍 Point em Piúma</a>
+        <a class="btn cont" href="#lojas">📍 Onde encontrar</a>
       </div>
       <div class="status" id="status"><i></i><span>…</span></div>
     </div>
@@ -255,73 +112,20 @@
   </div>
 </section>
 
-<section class="bl emporio-sec" id="emporio">
-  <svg class="borda topo-b" viewBox="0 0 1440 34" preserveAspectRatio="none" aria-hidden="true"></svg>
-  <div class="wrap emporio">
-    <div class="fotos2 rv">
-      <img class="f1" src="img/emporio-fachada.jpg" alt="Entrada do Empório Anjos, com o carrinho vermelho de sorvete" loading="lazy">
-      <img class="f2" src="img/emporio-interior.jpg" alt="Salão do Empório Anjos com o letreiro do sorvete com asas" loading="lazy">
-    </div>
-    <div>
-      <span class="tag">Empório Anjos</span>
-      <h2 class="tt">Direto da fábrica, com preço diferenciado</h2>
-      <p class="sub">No Empório você encontra toda a linha de picolés, sorvetes e açaí Anjos, pertinho de quem faz.</p>
-      <ul class="emp-lista">
-        <li><i>🍦</i><div><b>Linha completa</b><span>Picolés, potes, paletas, cones, sundaes e açaí num só lugar.</span></div></li>
-        <li><i>💰</i><div><b>Preço de fábrica</b><span>Valores diferenciados, direto de quem produz.</span></div></li>
-        <li><i>🕊️</i><div><b>Aberto todos os dias</b><span>Segunda a sábado, e também domingos e feriados à tarde.</span></div></li>
-      </ul>
-      <div class="ctas" style="margin-top:0">
-        <a class="btn am" href="pedidos.html">Fazer pedido para retirar</a>
-        <a class="btn br" href="https://www.instagram.com/emporioanjoss/" target="_blank" rel="noopener">@emporioanjoss</a>
-      </div>
-    </div>
-  </div>
-  <svg class="borda base-b" viewBox="0 0 1440 34" preserveAspectRatio="none" aria-hidden="true"></svg>
-</section>
-
-<section class="bl claro" id="point">
+<section class="bl" id="lojas">
   <div class="wrap">
-    <div class="point-top">
-      <div><span class="tag">Point Anjos · Piúma</span><h2 class="tt">A loja da fábrica em Piúma</h2>
-      <p class="sub">A felicidade tem sabor de sorvete! Monte um cascão aqui e depois vá provar de perto.</p></div>
-      <div class="status" id="pointStatus"><i></i><span>…</span></div>
-    </div>
-    <div class="point-grid">
-      <div class="monte">
-        <h3>Monte seu cascão</h3>
-        <div class="cascao"><div class="cone"></div><div id="bolas"></div></div>
-        <p class="cascao-frase" id="cascaoFrase" aria-live="polite">Escolha até 3 bolas</p>
-        <div class="chips" id="chips"></div>
-        <div class="ctas">
-          <button class="btn br" id="cascaoOutros" type="button">🔀 Outros sabores</button>
-          <button class="btn br" id="cascaoLimpar" type="button" hidden>Recomeçar</button>
-        </div>
-        <p class="obs">Brincadeira com sabores da fábrica. Consulte no Point o que tem no dia.</p>
-      </div>
-      <div>
-        <div class="galeria" id="galeria">
-          <button type="button" data-legenda="Pode chegar: a Point Anjos te espera em Piúma"><img src="img/point-loja.jpg" alt="Atendente em frente à Point Anjos" loading="lazy"></button>
-          <button type="button" data-legenda="Cascão colorido na mão"><img src="img/point-cascao.jpg" alt="Cliente mostrando um cascão com três bolas coloridas" loading="lazy"></button>
-          <button type="button" data-legenda="Picolés para escolher à vontade"><img src="img/point-picoles.jpg" alt="Mão segurando picolés Anjos embalados" loading="lazy"></button>
-          <button type="button" data-legenda="Chocolate e avelã"><img src="img/point-nutella.jpg" alt="Picolé de chocolate ao lado de um pote de creme de avelã" loading="lazy"></button>
-          <button type="button" data-legenda="Pote Morango com Amor"><img src="img/point-pote.jpg" alt="Pote de sorvete Morango com Amor" loading="lazy"></button>
-          <button type="button" data-legenda="A primeira mordida"><img src="img/point-mordida.jpg" alt="Picolé coberto de chocolate já mordido" loading="lazy"></button>
-        </div>
-        <div class="card point-info">
-          <div class="sub-h" style="margin-top:0">Horários do Point</div>
-          <ul class="hor"><li><span>Segunda a sexta</span><span>12h às 18h</span></li><li><span>Sábado e domingo</span><span>10h às 20h</span></li></ul>
-          <div class="ctas"><a class="btn az" href="https://www.instagram.com/point.anjos/" target="_blank" rel="noopener">Ver @point.anjos</a></div>
-        </div>
-      </div>
+    <span class="tag">Onde encontrar</span>
+    <h2 class="tt">Fábrica, Empório e Point</h2>
+    <p class="sub">Três endereços, o mesmo sabor de anjo. Toque para ver horários, fotos e como chegar.</p>
+    <div class="lojas">
+      <a class="loja rv" href="emporio.html"><div class="ft"><img src="img/emporio-fachada.jpg" alt="Entrada do Empório Anjos" loading="lazy" style="object-position:center 30%"></div>
+        <div class="tx"><h3>Empório Anjos</h3><p>Linha completa com preço de fábrica, em Anchieta.</p><span class="hr" id="hrEmp"></span><span class="v">Ver o Empório →</span></div></a>
+      <a class="loja rv" href="point.html"><div class="ft"><img src="img/point-loja.jpg" alt="Atendente em frente à Point Anjos" loading="lazy" style="object-position:center 25%"></div>
+        <div class="tx"><h3>Point Anjos</h3><p>A loja da fábrica em Piúma. Dá até para montar um cascão!</p><span class="hr">Seg a sex 12h–18h · Sáb e dom 10h–20h</span><span class="v">Ver o Point →</span></div></a>
+      <a class="loja rv" href="revenda.html"><div class="ft"><img src="img/md-fachada.webp" alt="Fachada da fábrica Anjos" loading="lazy"></div>
+        <div class="tx"><h3>Fábrica</h3><p>Baixo Pongal, Anchieta. Atendimento de revenda de segunda a sexta, das 7h às 17h.</p><span class="hr">Rua Projetada, s/n</span><span class="v">Quero revender →</span></div></a>
     </div>
   </div>
-  <dialog class="visor" id="visor" aria-label="Fotos da Point Anjos">
-    <img src="img/point-loja.jpg" alt=""><p></p>
-    <button type="button" class="ant" aria-label="Foto anterior">‹</button>
-    <button type="button" class="x" aria-label="Fechar">✕</button>
-    <button type="button" class="prox" aria-label="Próxima foto">›</button>
-  </dialog>
 </section>
 
 <section class="bl">
@@ -405,31 +209,6 @@
   </div>
 </section>
 
-<section class="bl" id="visite">
-  <div class="wrap">
-    <span class="tag">Visite a gente</span>
-    <h2 class="tt">Empório e fábrica</h2>
-    <p class="sub">Rua Projetada, s/n — Baixo Pongal, Anchieta (ES)</p>
-    <div class="info">
-      <div class="card">
-        <h3>🕒 Horários</h3>
-        <div class="sub-h">Empório</div>
-        <ul class="hor" id="horEmporio"></ul>
-        <div class="sub-h">Fábrica</div>
-        <ul class="hor"><li><span>Segunda a sexta</span><span>7h às 17h</span></li></ul>
-      </div>
-      <div class="card">
-        <h3>📍 Como chegar</h3>
-        <div class="mapa"><iframe loading="lazy" title="Mapa" src="https://maps.google.com/maps?q=Anjos%20Sorvetes%2C%20Baixo%20Pongal%2C%20Anchieta%20-%20ES&z=15&output=embed"></iframe></div>
-        <div class="ctas" style="margin-top:1rem">
-          <a class="btn az" href="https://www.google.com/maps/dir/?api=1&destination=Anjos%20Sorvetes%2C%20Baixo%20Pongal%2C%20Anchieta%20-%20ES" target="_blank" rel="noopener">Abrir no Google Maps</a>
-          <a class="btn zap" id="zapContato" target="_blank" rel="noopener">WhatsApp</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <script src="comum.js"></script>
 <script>
   const reduz = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -441,8 +220,7 @@
   montarLayout("inicio");
   $("#nSab").textContent = SABORES_UNICOS; $("#nSab").dataset.n = SABORES_UNICOS;
   $("#seloSab").textContent = SABORES_UNICOS + " sabores 🍦";
-  $("#zapContato").href = zap("Olá, Anjos! 🍦 Vim pelo site.");
-  desenharStatus("#status"); desenharHorarios("#horEmporio");
+    desenharStatus("#status"); $("#hrEmp").textContent = statusEmporio().txt;
   setInterval(() => desenharStatus("#status"), 60000);
 
   // bordas de nuvem entre seções
@@ -499,6 +277,5 @@
     mos.style.setProperty("--py", ((e.clientY - r.top) / r.height - .5).toFixed(2));
   });
 </script>
-<script src="point.js"></script>
 </body>
 </html>

@@ -1,5 +1,15 @@
 // Point Anjos (Piúma): status, monte seu cascão e galeria
 (function () {
+  const reduz = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function confete(x, y) {
+    if (reduz) return;
+    ["✨","🍦","☁️","💛","🪽","⭐","✨","🍦","💛"].forEach((e, i) => {
+      const s = document.createElement("span"); s.className = "conf"; s.textContent = e;
+      const a = (Math.PI * 2 * i) / 9 + Math.random(), d = 70 + Math.random() * 90;
+      s.style.cssText = `left:${x}px;top:${y}px;--x:${Math.cos(a) * d}px;--y:${Math.sin(a) * d - 40}px;--r:${(Math.random() - .5) * 120}deg`;
+      document.body.append(s); setTimeout(() => s.remove(), 1200);
+    });
+  }
   // 0 = domingo. Semana 12h–18h; sábado e domingo 10h–20h (bio do @point.anjos)
   function status() {
     const p = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Sao_Paulo" }));
