@@ -156,3 +156,9 @@
 .loja .v{font-weight:900;color:var(--azul2);margin-top:auto;padding-top:.6rem}
 .unico{grid-template-columns:minmax(0,520px);justify-content:center}
 @media (max-width:860px){.lojas{grid-template-columns:1fr}}
+
+/* atalhos para as outras páginas, no topo do início */
+.atalhos{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-top:1.1rem;font-weight:800;font-size:.9rem}
+.atalhos span{opacity:.9}
+.atalhos a{display:inline-flex;align-items:center;min-height:44px;padding:.4rem 1rem;border-radius:999px;background:#fff;color:var(--azulEsc);text-decoration:none;font-weight:900;box-shadow:0 6px 0 -2px rgba(23,86,106,.35);transition:transform .25s cubic-bezier(.3,1.8,.5,1)}
+.atalhos a:hover{transform:translateY(-3px) rotate(-2deg)}
