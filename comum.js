@@ -44,20 +44,95 @@ const CORES = [
 const corDe = n => (CORES.find(([r]) => r.test(n)) || [0,"#f6e2c2"])[1];
 const escurecer = (hex, f=.78) => "#" + hex.slice(1).match(/../g).map(h => Math.round(parseInt(h,16)*f).toString(16).padStart(2,"0")).join("");
 
-// ilustrações desenhadas em SVG
+// ilustrações em SVG, com volume, brilho e formas orgânicas
+const clarear = (hex, f=.35) => "#" + hex.slice(1).match(/../g).map(h => Math.round(parseInt(h,16)+(255-parseInt(h,16))*f).toString(16).padStart(2,"0")).join("");
+let _arteId = 0;
 function arte(forma, cor) {
-  const c2 = escurecer(cor), choc = "#6a4029", pau = "#e9c48f";
-  const S = (w,h,b) => `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${b}</svg>`;
+  const id = "g" + (++_arteId), c2 = escurecer(cor, .78), c3 = escurecer(cor, .6), cl = clarear(cor, .4);
+  const choc2 = "#8a5a3f", chocEsc = "#4a2c1b", pau = "#e9c48f", pau2 = "#cf9f63";
+  const S = (w,h,b,defs="") => `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>${defs}</defs>${b}</svg>`;
+  const lg = (n,a,b,x2=0,y2=1) => `<linearGradient id="${id}${n}" x1="0" y1="0" x2="${x2}" y2="${y2}"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+  const rg = (n,a,b,cx=.35,cy=.3,r=.85) => `<radialGradient id="${id}${n}" cx="${cx}" cy="${cy}" r="${r}"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient>`;
+  const U = n => `url(#${id}${n})`;
+  const palito = (x,y,h) => `<rect x="${x}" y="${y}" width="10" height="${h}" rx="5" fill="${U("p")}"/><path d="M${x+3} ${y+4}v${h-10}" stroke="#fff" stroke-opacity=".4" stroke-width="1.6" stroke-linecap="round"/>`;
+  const dpal = lg("p",pau,pau2,1,0);
+  const confeti = (pts,cores=["#f8c21d","#f28aa8","#5bb6cc","#fff"]) => pts.map(([x,y,r],k)=>`<rect x="${x}" y="${y}" width="5" height="2" rx="1" transform="rotate(${r} ${x} ${y})" fill="${cores[k%cores.length]}"/>`).join("");
+  const sombra = (cx,cy,rx) => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="3" fill="#17566a" opacity=".15"/>`;
   switch (forma) {
-    case "pote": return S(100,90,`<ellipse cx="50" cy="20" rx="42" ry="10" fill="${c2}"/><path d="M10 22h80l-7 56a6 6 0 0 1-6 5H23a6 6 0 0 1-6-5z" fill="#fff" stroke="#d6e9ee" stroke-width="2"/><path d="M14 34h72l-2 16H16z" fill="${cor}"/><path d="M10 18h80v6H10z" fill="#f8c21d"/><rect x="38" y="56" width="24" height="12" rx="6" fill="#5bb6cc"/>`);
-    case "cob": return S(60,110,`<rect x="25" y="70" width="10" height="38" rx="4" fill="${pau}"/><rect x="8" y="4" width="44" height="74" rx="20" fill="${cor}"/><path d="M8 24a20 20 0 0 1 44 0v34a20 20 0 0 1-44 0z" fill="${choc}"/><path d="M14 20c6-6 18-8 28-2" stroke="#8d5d42" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="20" cy="42" r="2" fill="${cor}"/><circle cx="36" cy="52" r="2" fill="${cor}"/><circle cx="30" cy="34" r="2" fill="${cor}"/>`);
-    case "rech": return S(60,110,`<rect x="25" y="70" width="10" height="38" rx="4" fill="${pau}"/><rect x="8" y="4" width="44" height="74" rx="20" fill="${cor}"/><rect x="20" y="16" width="20" height="50" rx="10" fill="${c2}"/><path d="M14 18c5-5 12-6 18-4" stroke="#fff" stroke-opacity=".6" stroke-width="4" fill="none" stroke-linecap="round"/>`);
-    case "fruta": return S(60,110,`<rect x="25" y="70" width="10" height="38" rx="4" fill="${pau}"/><path d="M8 24a22 22 0 0 1 44 0v50H8z" fill="${cor}" opacity=".92"/><path d="M8 50h44v24H8z" fill="${c2}" opacity=".5"/><path d="M15 18c5-6 12-7 18-5" stroke="#fff" stroke-opacity=".7" stroke-width="4" fill="none" stroke-linecap="round"/>`);
-    case "paleta": return S(70,110,`<rect x="30" y="72" width="10" height="36" rx="4" fill="${pau}"/><rect x="6" y="4" width="58" height="76" rx="12" fill="${cor}"/><path d="M6 46h58v22a12 12 0 0 1-12 12H18A12 12 0 0 1 6 68z" fill="${c2}"/><path d="M6 44c10 6 20-4 29 2s19-4 29 2" stroke="${choc}" stroke-width="5" fill="none"/>`);
-    case "cone": return S(70,110,`<path d="M12 44h46L37 106a2 2 0 0 1-4 0z" fill="#e2a15c"/><path d="M18 52l30 30M30 46l22 22M16 66l20 20M44 46l-24 24M54 52l-30 30" stroke="#c07b3a" stroke-width="2"/><path d="M8 46c0-22 54-22 54 0 0 6-54 6-54 0z" fill="${cor}"/><path d="M12 38c6-16 40-18 46 0" fill="${c2}"/><circle cx="35" cy="12" r="7" fill="#d23c4b"/>`);
-    case "sundae": return S(80,110,`<path d="M10 40h60l-8 50H18z" fill="#fff" opacity=".85" stroke="#d6e9ee" stroke-width="2"/><path d="M14 52h52l-2 14H16z" fill="${cor}"/><path d="M8 40c4-24 60-24 64 0z" fill="#fbf3e2"/><path d="M14 36c8 6 16-6 26 0s18-6 26 0" stroke="${c2}" stroke-width="6" fill="none" stroke-linecap="round"/><rect x="24" y="90" width="32" height="8" rx="3" fill="#d6e9ee"/><path d="M52 6l-6 30" stroke="#8a5a3f" stroke-width="4" stroke-linecap="round"/>`);
-    case "copo": return S(80,90,`<path d="M12 24h56l-6 56H18z" fill="#fff" stroke="#d6e9ee" stroke-width="2"/><ellipse cx="40" cy="22" rx="30" ry="8" fill="#f8c21d"/><rect x="24" y="44" width="32" height="18" rx="6" fill="#5bb6cc"/>`);
-    default: return S(60,110,`<rect x="25" y="70" width="10" height="38" rx="4" fill="${pau}"/><rect x="8" y="4" width="44" height="74" rx="20" fill="${cor}"/><path d="M15 18c5-6 12-7 18-5" stroke="#fff" stroke-opacity=".7" stroke-width="4" fill="none" stroke-linecap="round"/>`);
+    case "pote": return S(100,92,
+      `<ellipse cx="50" cy="86" rx="38" ry="4" fill="#17566a" opacity=".16"/>
+       <path d="M12 26h76l-6 54c-.6 5-4 7-9 7H27c-5 0-8.4-2-9-7z" fill="${U("b")}"/>
+       <path d="M14 40h72l-1.5 22H15.5z" fill="${U("c")}"/><path d="M14 40c18 5 36-4 72 0" stroke="#fff" stroke-opacity=".55" stroke-width="1.6" fill="none"/>
+       <ellipse cx="50" cy="26" rx="39" ry="9" fill="${U("t")}"/><ellipse cx="50" cy="24" rx="33" ry="6" fill="${cl}"/>
+       <path d="M24 22c6-3 14-4 22-3" stroke="#fff" stroke-opacity=".8" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+       <circle cx="50" cy="51" r="8" fill="#fff" opacity=".92"/><path d="M45 52a5 5 0 0 1 10 0" fill="${cor}"/><path d="M47 54l3 7 3-7z" fill="#e2a15c"/>
+       <path d="M20 34l-3 44" stroke="#fff" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"/>`,
+      lg("b","#ffffff","#d7e9ef",1,0)+lg("c",cl,c2,0,1)+rg("t","#ffd86a","#e5a800",.4,.3,.9));
+    case "cob": return S(60,110,
+      `${sombra(30,106,14)}${palito(25,68,38)}
+       <path d="M8 32C8 8 52 8 52 32v34c0 10-9 14-22 14S8 76 8 66z" fill="${U("b")}"/>
+       <path d="M8 32C8 8 52 8 52 32v14c-2 6-6 3-7 9-1 5-5 5-6-2-1-6-6-4-7 3-1 6-6 6-7-1-1-5-5-4-6 2-1 5-5 4-6-2-1-3-5-3-5-6z" fill="${U("k")}"/>
+       <path d="M13 24c2-7 8-10 14-10" stroke="#fff" stroke-opacity=".55" stroke-width="3" fill="none" stroke-linecap="round"/>
+       <path d="M13 58c0 8 5 12 12 13" stroke="#fff" stroke-opacity=".4" stroke-width="3" fill="none" stroke-linecap="round"/>
+       ${confeti([[18,28,-30],[30,22,20],[40,30,-10],[24,38,40],[36,42,-40],[16,45,10]])}`,
+      lg("b",cl,c2,1,1)+lg("k",choc2,chocEsc,1,1)+dpal);
+    case "rech": return S(60,110,
+      `${sombra(30,106,14)}${palito(25,68,38)}
+       <path d="M8 32C8 8 52 8 52 32v34c0 10-9 14-22 14S8 76 8 66z" fill="${U("b")}"/>
+       <path d="M20 30c0-9 20-9 20 0v30c0 9-5 12-10 12s-10-3-10-12z" fill="${U("r")}"/>
+       <path d="M24 28c1-4 5-5 7-4" stroke="#fff" stroke-opacity=".7" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+       <path d="M12 24c2-7 8-10 14-10" stroke="#fff" stroke-opacity=".5" stroke-width="3" fill="none" stroke-linecap="round"/>
+       <circle cx="27" cy="46" r="1.6" fill="#fff" opacity=".6"/><circle cx="34" cy="55" r="1.3" fill="#fff" opacity=".6"/>`,
+      lg("b",cl,c2,1,1)+lg("r",clarear("#f6e2c2",.4),"#e9c48f",1,1)+dpal);
+    case "fruta": return S(60,110,
+      `${sombra(30,106,14)}${palito(25,68,38)}
+       <path d="M8 30C8 6 52 6 52 30v36c0 10-9 14-22 14S8 76 8 66z" fill="${U("b")}"/>
+       <path d="M8 52h44v14c0 10-9 14-22 14S8 76 8 66z" fill="${c3}" opacity=".35"/>
+       <path d="M13 26c1-8 8-11 15-11" stroke="#fff" stroke-opacity=".75" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+       <path d="M14 56v10" stroke="#fff" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/>
+       <circle cx="22" cy="40" r="1.8" fill="${c3}" opacity=".55"/><circle cx="36" cy="34" r="1.5" fill="${c3}" opacity=".55"/><circle cx="30" cy="54" r="2" fill="${c3}" opacity=".5"/><circle cx="40" cy="60" r="1.5" fill="${c3}" opacity=".5"/>
+       <circle cx="19" cy="62" r="1" fill="#fff"/><circle cx="43" cy="44" r="1" fill="#fff"/>`,
+      lg("b",cl,cor,1,1)+dpal);
+    case "paleta": return S(70,110,
+      `${sombra(35,107,15)}${palito(30,72,34)}
+       <path d="M6 20C6 6 14 4 35 4s29 2 29 16v46c0 9-6 14-14 14H20c-8 0-14-5-14-14z" fill="${U("b")}"/>
+       <path d="M6 20C6 6 14 4 35 4s29 2 29 16v26c-3 7-7 3-9 10-2 6-7 6-8-1-1-6-6-6-8 1-2 6-7 6-8-1-1-6-6-6-8 0-2 5-6 4-8-2z" fill="${U("k")}"/>
+       <path d="M12 18c0-6 4-8 10-9" stroke="#fff" stroke-opacity=".5" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+       <path d="M14 62c0 7 3 10 8 11" stroke="#fff" stroke-opacity=".35" stroke-width="3" fill="none" stroke-linecap="round"/>
+       ${confeti([[16,20,-20],[28,14,30],[42,22,-30],[52,14,15],[22,32,40],[38,34,-10],[50,32,30]],["#f6e2c2","#f8c21d","#fff"])}`,
+      lg("b",cl,c2,1,1)+lg("k",choc2,chocEsc,1,1)+dpal);
+    case "cone": return S(70,112,
+      `<ellipse cx="35" cy="109" rx="9" ry="2.5" fill="#17566a" opacity=".15"/>
+       <path d="M12 52h46L38 106c-1 3-5 3-6 0z" fill="${U("w")}"/>
+       <g clip-path="url(#${id}m)"><path d="M10 56l36 40M22 52l30 34M10 72l24 28M34 50l22 24M58 56L24 96M48 50L16 84M60 70L36 100" stroke="#a86a2c" stroke-opacity=".5" stroke-width="1.6"/></g>
+       <path d="M10 52c-4 0-4-9 2-10 10-3 36-3 46 0 6 1 6 10 2 10-8 3-42 3-50 0z" fill="${U("s")}"/>
+       <path d="M10 44c-5-18 12-30 25-30s30 12 25 30c-10 3-40 3-50 0z" fill="${U("b")}"/>
+       <path d="M11 44c3 4 6 2 8 5 2 3 5 1 7-1 3 4 7 4 9 0 3 3 7 3 8 0 3 3 7 3 9-1 2 2 6 2 8-1" fill="${c2}" opacity=".6"/>
+       <path d="M17 32c1-8 8-13 15-14" stroke="#fff" stroke-opacity=".65" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+       <circle cx="36" cy="10" r="7" fill="${U("c")}"/><path d="M36 4c1-4 4-5 7-4" stroke="#4d7c2c" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="33.5" cy="7.5" r="2" fill="#fff" opacity=".7"/>`,
+      lg("w","#f0b870","#c98235",1,0)+`<clipPath id="${id}m"><path d="M12 52h46L38 106c-1 3-5 3-6 0z"/></clipPath>`+lg("s",cor,c2,0,1)+rg("b",cl,c2,.3,.25,.9)+rg("c","#ff6b78","#b3202f",.35,.3,.8));
+    case "sundae": return S(80,112,
+      `<ellipse cx="40" cy="108" rx="22" ry="3" fill="#17566a" opacity=".15"/>
+       <path d="M30 86h20l2 16c0 3-3 5-6 5H34c-3 0-6-2-6-5z" fill="#cfe5ec" opacity=".9"/>
+       <path d="M10 44h60l-8 46c-1 3-4 4-7 4H25c-3 0-6-1-7-4z" fill="${U("g")}" stroke="#bcd9e2" stroke-width="1.6"/>
+       <path d="M13 58c12 5 42 5 54 0l-2 12c-14 4-36 4-50 0z" fill="${U("c")}" opacity=".95"/>
+       <path d="M14 50l-2 30" stroke="#fff" stroke-opacity=".8" stroke-width="3" stroke-linecap="round"/>
+       <path d="M56 10l-8 32" stroke="${pau2}" stroke-width="5" stroke-linecap="round"/>
+       <path d="M8 44c-3-18 14-26 32-26s35 8 32 26c-4 4-60 4-64 0z" fill="${U("b")}"/>
+       <path d="M12 38c6 7 11-2 17 3s11-5 17 0 11-4 17 1 7-2 8-4c1 6-60 6-59 0z" fill="${U("k")}"/>
+       <path d="M18 28c3-6 9-9 16-10" stroke="#fff" stroke-opacity=".7" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+       <circle cx="40" cy="16" r="6.5" fill="#d93b4b"/><circle cx="38" cy="14" r="1.8" fill="#fff" opacity=".7"/>`,
+      lg("g","#ffffff","#d8eaf0",1,0)+lg("c",cl,c2,0,1)+rg("b","#fffaf0","#f0dfc0",.3,.3,.9)+lg("k",choc2,chocEsc,0,1));
+    case "copo": return S(80,92,
+      `<ellipse cx="40" cy="88" rx="26" ry="3" fill="#17566a" opacity=".15"/>
+       <path d="M12 34h56l-6 48c-.5 4-3 6-7 6H25c-4 0-6.5-2-7-6z" fill="${U("g")}" stroke="#bcd9e2" stroke-width="1.6"/>
+       <path d="M15 52c8 4 42 4 50 0l-2 18c-12 4-34 4-46 0z" fill="${U("c")}"/>
+       <path d="M14 38l-1 38" stroke="#fff" stroke-opacity=".8" stroke-width="3" stroke-linecap="round"/>
+       <path d="M58 8l-14 28" stroke="#f8c21d" stroke-width="5" stroke-linecap="round"/>
+       <path d="M10 34c-2-14 10-20 30-20s32 6 30 20c-6 4-54 4-60 0z" fill="${U("b")}"/>
+       <path d="M18 24c3-5 9-7 15-7" stroke="#fff" stroke-opacity=".65" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+      lg("g","#ffffff","#d8eaf0",1,0)+lg("c",cl,c2,0,1)+rg("b",cl,c2,.3,.25,.9));
+    default: return arte("cob", cor);
   }
 }
 
